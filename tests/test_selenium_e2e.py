@@ -46,6 +46,9 @@ class TestSeleniumE2E:
         chrome_driver.find_element(By.NAME, "username").send_keys("selenium_qa")
         chrome_driver.find_element(By.NAME, "password").send_keys("Password123!")
         chrome_driver.find_element(By.CSS_SELECTOR, "button[type='submit']").click()
+        WebDriverWait(chrome_driver, 5).until(
+            EC.url_changes(f"{live_server.url}/accounts/login/")
+        )
 
         chrome_driver.get(f"{live_server.url}/chatbot/upload/")
         file_input = WebDriverWait(chrome_driver, 5).until(
@@ -72,6 +75,9 @@ class TestSeleniumE2E:
         chrome_driver.find_element(By.NAME, "username").send_keys("selenium_qa")
         chrome_driver.find_element(By.NAME, "password").send_keys("Password123!")
         chrome_driver.find_element(By.CSS_SELECTOR, "button[type='submit']").click()
+        WebDriverWait(chrome_driver, 5).until(
+            EC.url_changes(f"{live_server.url}/accounts/login/")
+        )
 
         # Upload PDF
         chrome_driver.get(f"{live_server.url}/chatbot/upload/")
@@ -79,7 +85,7 @@ class TestSeleniumE2E:
             EC.presence_of_element_located((By.CSS_SELECTOR, "input[type='file']"))
         )
         file_input.send_keys(str(pdf_path))
-        chrome_driver.find_element(By.CSS_SELECTOR, "form button[type='submit']").click()
+        file_input.submit()
 
         # Verify redirected to chat page
         WebDriverWait(chrome_driver, 10).until(EC.url_contains("/chatbot/document/"))
